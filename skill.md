@@ -1,26 +1,34 @@
 ---
 name: marketing-copy
-description: "Marketing skill with four modes: (1) Copy Review — three-agent panel reviews and improves existing website copy section by section; (2) PR Kit — generates a complete press kit component by component; (3) App Preview — plans an App Store preview video (15-30s) with specs, beat structure, captions, and a pre-flight checklist; (4) App Screenshots — plans App Store screenshots with specs, the 10-shot arc, caption craft, and localization plan. Use Copy Review for editing existing copy, PR Kit for building a press kit from scratch, App Preview for designing a preview video, and App Screenshots for designing App Store screenshots."
+description: "Review marketing copy, build press kits, plan App Store previews and screenshots, and improve App Store, web and AI search discovery. Use ASO & Growth for keyword research, localized metadata, intent-based product pages, major-update launches and acquisition measurement."
 ---
 
 # Marketing Copy Skill
 
 ## Modes
 
-This skill operates in four modes. Detect which mode the user wants from context. If ambiguous, ask: "Are we reviewing existing copy, building a PR Kit, planning an App Preview video, or planning App Screenshots?"
+This skill operates in five modes. Infer the mode or useful combination from the request and existing context. Ask only when the missing choice changes the work.
 
 - **Copy Review** — review and improve existing marketing copy, section by section
 - **PR Kit** — generate a complete press kit from scratch, component by component
 - **App Preview** — plan an App Store preview video (15-30s) beat by beat
-- **App Screenshots** — plan App Store screenshots (up to 10 per device per locale)
+- **App Screenshots** — plan a focused screenshot story within current device/locale limits
+- **ASO & Growth** — research search intent, optimize metadata and acquisition pages, and prepare measurable localized launches
 
-All four modes share the same upfront configuration gathering. App Preview and App Screenshots also capture device targets and locale strategy.
+All modes use the shared configuration. Reuse facts and authorization already provided; inspect the product, repositories and connected accounts before asking the user to repeat them. App Preview, App Screenshots and ASO & Growth also need device and locale context.
+
+Detailed guidance is loaded only when relevant:
+- [ASO and keyword evidence](references/aso-and-keywords.md): term metrics, competitors, Apple Ads, metadata and localization.
+- [Launch and creative](references/launch-and-creative.md): intent pages, authentic assets, release events and destination verification.
+- [Measurement and search](references/measurement-and-search.md): analytics reconciliation, experiments, web and AI search.
+
+Keep product-specific preferences, unreleased plans, account identifiers and credentials in the product workspace. Do not turn one owner’s creative choices into universal rules.
 
 ---
 
 ## Shared Configuration
 
-Before starting either mode, capture from the user:
+Before starting, establish the relevant facts from available context and sources. Ask the user only for missing information that affects the task:
 
 ### Brand Rules
 - Words or phrases to always use (e.g., exact product name)
@@ -47,6 +55,14 @@ Before starting either mode, capture from the user:
 
 ---
 
+## Evidence and Execution
+
+Distinguish current platform rules, observed data, hypotheses and owner preferences. Attach sources, dates, market/language/device scope and limitations to material claims. Recheck changing platform/API rules and installed CLI capabilities against primary documentation and local help. Apple Ads authentication and permissions are separate from App Store Connect.
+
+A copied statistic is not a verified statistic. Verify claims from reliable sources or current account/product evidence before asking the user to confirm them. Unknown demand or unavailable reporting is not zero. A merge does not prove deployment, and a deployment does not prove ranking lift.
+
+The review processes below are defaults. Explicit session instructions to implement or review a batch, and approval already given, take precedence over repeated section-by-section confirmation. Complete safe preparation so a consequential action is concrete and reviewable. Research access does not authorize Ads spend, sending a campaign, publishing store assets or scheduling an event.
+
 ## Copy Review Mode
 
 ### Overview
@@ -71,7 +87,7 @@ Every copy decision runs through three agents before a word is changed:
 These apply to every project unless the user explicitly overrides them:
 
 1. **No em dashes in sentences.** Replace with a period. "X — Y" becomes "X. Y." It's almost always stronger.
-2. **No unverified stats.** Flag any number before publishing. Ask the user to confirm or remove it.
+2. **No unverified stats.** Verify material numbers against current sources. If evidence is unavailable, label the uncertainty and ask for the missing fact or remove the claim.
 3. **No CTAs that create false expectations.** If the action isn't available yet (app not launched, feature not built), remove the CTA or redirect to a waitlist.
 4. **Lead with benefit, not mechanism.** Users care what it does for them, not how it does it.
 5. **Don't tell readers how to feel.** Never write "beautifully designed" or "presented cleanly." Show what they get.
@@ -84,7 +100,7 @@ These apply to every project unless the user explicitly overrides them:
 1. **Read the section** before proposing any changes.
 2. **Run the panel.** Present the current copy. GTM, CMO, and Copywriter each respond. Synthesize into a concrete proposal.
 3. **Propose before writing.** Show the proposed copy and get explicit approval. Never edit without approval.
-4. **Flag accuracy issues immediately.** If copy makes a claim that seems unverified or outdated, pause and ask before proceeding.
+4. **Resolve accuracy issues.** Check current sources and product state. Ask only for facts that remain unavailable; continue independent work while clarification is pending.
 5. **Go section by section.** Don't jump ahead. When the user says "next," move to the next section.
 6. **One change at a time for visual or structural elements.** Describe the change and get approval before touching code or layout.
 
@@ -163,7 +179,7 @@ Work through these one at a time. Propose, get approval, finalize, then move on.
 
 ### PR Kit Rules
 
-1. **Every stat must be confirmed.** Before including any number, ask the user to verify it. A wrong stat in a press kit damages credibility more than no stat.
+1. **Every stat needs evidence.** Verify current sources or account data; ask the user when the fact cannot otherwise be established. Do not invent quotes, metrics or impact.
 2. **Write for the journalist, not the customer.** Press kit copy is neutral and informative, not persuasive. The CMO will push for stronger language — the PR Director must hold the line on press-document tone.
 3. **Third person throughout.** Boilerplate, bios, press release body — all third person. The only exception is direct quotes.
 4. **No jargon without a plain-English explanation.** If a technical term must appear, follow it with what it means.
@@ -234,13 +250,15 @@ The three acts cash out as five beats with timing:
 
 Aim for 20-25s total. 30s is the ceiling, not the target. Shorter completes more often.
 
-### App Preview Specs (Apple, current 2026)
+### App Preview Specs
+
+Treat the following as a starting reference, not a permanent specification. Before production, verify the target device, export limits and display behavior against [Apple creative asset specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/creative-assets-specifications) and the current ASC tooling. Do not promise an export always passes.
 
 **Duration:** 15s minimum, 30s maximum.
 
 **File:** Max 500 MB. Codecs: H.264 (10-12 Mbps VBR, up to High Profile Level 4.0) or ProRes 422 HQ (~220 Mbps, .mov only). Frame rate 30 fps max. Audio AAC 256 kbps stereo (H.264) or PCM 16-32 bit (ProRes).
 
-**Per-locale limit:** Up to 3 previews per locale. Only the first preview autoplays in search results, muted, landscape.
+**Per-locale limit:** Up to 3 previews per locale. Verify the current search-result preview behavior for the chosen device and orientation. Design the opening to work muted.
 
 **Poster frame:** Defaults to the 5-second mark. Override to a hand-picked frame in App Store Connect. Treat it like a still hero image, since users with autoplay off only see this.
 
@@ -258,7 +276,7 @@ Aim for 20-25s total. 30s is the ceiling, not the target. Shorter completes more
 
 Coverage rule: one 6.9" iPhone preview plus one 13" iPad preview covers every modern iOS device.
 
-**Export pattern that always passes:** H.264, 10 Mbps VBR, 30 fps, 886 x 1920, AAC 256 kbps stereo, .mp4.
+**Example export settings, subject to target-device validation:** H.264, 10 Mbps VBR, 30 fps, 886 x 1920, AAC 256 kbps stereo, .mp4.
 
 ### App Review Hard Rules (instant rejection)
 
@@ -382,11 +400,11 @@ Before starting, capture:
 
 **CMO (Chief Marketing Officer):** Positioning and the first-three priority. Owns whether shots 1-3 (visible in search results without tapping in) answer "what is this?" and "why install?" in two seconds. Pushes for the boldest hero shot.
 
-**Visual Designer:** Hierarchy, typography, thumbnail readability. Owns headline length, contrast against light/dark App Store backgrounds, color consistency across all 10 shots, text-expansion headroom for localized variants.
+**Visual Designer:** Hierarchy, typography, thumbnail readability. Owns headline length, contrast against light/dark App Store backgrounds, color consistency across the selected image set, text-expansion headroom for localized variants.
 
 ### The Core Narrative (same arc, different surface)
 
-Screenshots tell the same problem-solution-punch story as previews, stretched across 10 stills.
+Screenshots tell a coherent benefit-to-product-to-outcome story. Choose the number of images that earns its space. The expanded arc below is an option, not a requirement to fill every slot.
 
 - **Shots 1-3: Problem and promise.** Hero answers "what is this?" Shot 2 names the core solution. Shot 3 reinforces with proof.
 - **Shots 4-8: The solution at work.** Feature beats, each one a concrete action and benefit.
@@ -396,28 +414,30 @@ Mediocre screenshot sets are 10 feature shots in a row. Strong sets have a begin
 
 ### The First 3 Rule
 
-The first 3 portrait screenshots (or 1-2 landscape) render in search results before users tap into the listing. They do roughly 80% of the conversion work. Lock these first, run the panel on them as their own pass, then plan the remaining seven.
+Prioritize the opening screenshots. How many appear before users open the listing depends on the device, orientation, preview configuration and search context. Check the actual layout and readability; do not attach an unsupported conversion percentage. Then plan the remaining images that add value.
 
-### The 10-Shot Arc
+### Optional Expanded Arc
 
 | # | Role | Example caption |
 |---|---|---|
 | 1 | Hero / problem-promise | "Your golf round, scored" |
 | 2 | Core solution | "Auto-track every shot" |
-| 3 | Trust / proof | "Featured by Apple, 4.9 stars" |
+| 3 | Product proof | "Your score, at a glance" |
 | 4 | Feature beat A | "GPS distances on every hole" |
 | 5 | Feature beat B | "Live scorecard sync" |
 | 6 | Feature beat C | "Share rounds in one tap" |
 | 7 | Differentiator | "Works offline anywhere" |
 | 8 | Platform extension | "And on your Watch" |
 | 9 | Outcome / lifestyle | A real round being played |
-| 10 | Punch / soft CTA | "Start your first round free" |
+| 10 | Punch / outcome | "Keep the round worth remembering" |
 
-### App Screenshots Specs (Apple, current 2026)
+### App Screenshots Specs
+
+Verify the current [Apple screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications) and installed ASC size data before export. The tables below are a planning reference; confirm device families, accepted sizes, scaling and locale rules for the actual app.
 
 **Formats:** .png, .jpg, .jpeg. RGB only (sRGB or Display P3). 72 dpi. **No alpha channel** — flatten before export (PNGs with transparency are rejected).
 
-**Quantity:** Minimum 1, maximum 10 per device class per locale. Always fill all 10 slots.
+**Quantity:** Verify the current per-device/locale limit. Ten is a capacity limit in the current screenshot workflow, not a production target. A focused six-image set can be the right scope when further images repeat the promise.
 
 **iPhone (portrait):**
 
@@ -463,11 +483,22 @@ The first 3 portrait screenshots (or 1-2 landscape) render in search results bef
 - Readable at thumbnail size. If you cannot read it on a 200px-wide preview, it is too small.
 - High-contrast (white on saturated color, or black on white). Mid-tone gradients vanish at small sizes.
 
+
+### Creative Review Learnings
+
+- Let supporting text earn its place. Do not force a headline-plus-subtitle formula onto every image. Alignment and typography should follow the chosen brand direction.
+- Remove repeated app names and disclaimers when the storefront or an earlier image already supplies that context. Keep companion-device and access requirements accurate where they affect a decision.
+- Show the best product experience without turning screenshots into a price-tier matrix. Explain access clearly in metadata and the relevant product flows.
+- Use the primary feature state, not an adjustment sheet or accessibility-only input state, unless that is the actual story. Check device-frame apertures for pixel fringes and native image corners for fill defects.
+- Verify map geometry, location markers and plausible native routes. Real course geometry does not establish real elevation data. Label seeded/example data in reviews and replace it before production.
+- Prefer licensed real originals when synthetic people or equipment look wrong. Check anatomy, proportions, authenticity, commercial rights, any required releases and original resolution. Preserve the owner’s approved and rejected choices.
+- If a defect comes from the app, track and repair it there. Do not hide it with framing or composition changes.
+
 ### Marketing vs Raw vs Hybrid
 
-- **Marketing** (framed + headline + background): higher CTR for productivity, utility, lifestyle apps. Required if your raw UI is dense or unfamiliar.
+- **Marketing** (framed + headline + background): useful when the product needs context. Treat higher CTR as a hypothesis to test, not an inherent property of the format.
 - **Raw** (pure app UI, full-bleed): better for games or visually stunning apps where the UI is the sell.
-- **Hybrid** (top-third headline + background, bottom two-thirds device frame with real UI): the format roughly 70% of top-grossing apps use. Default to this unless there is a clear reason not to.
+- **Hybrid** (headline/background plus a device frame with real UI): one available format. Choose it for readability and the product story; do not cite an unsupported adoption percentage or impose it on every app.
 
 ### Portrait vs Landscape
 
@@ -479,12 +510,12 @@ The first 3 portrait screenshots (or 1-2 landscape) render in search results bef
 
 - App Store renders listings in both light and dark mode. Test screenshots against both.
 - Pure white or pure black edges bleed into page chrome. Use slight padding or a colored backdrop.
-- Keep brand color consistent across all 10 shots. Signals a coherent product.
+- Keep brand color consistent across the selected image set. Signals a coherent product.
 
 ### Localization Gotchas
 
 - **Text expansion.** German and Russian expand 30-40% over English. Finnish similar. Design hero-headline space with headroom.
-- **RTL (Arabic, Hebrew).** Mirror the entire layout, not just the text. Device frames flip, icon placement flips.
+- **RTL (Arabic, Hebrew).** Verify native reading order, alignment, text direction and directional controls. Do not blindly mirror hardware frames, maps, charts, numbers or nondirectional icons. Use native localized captures and inspect the actual result.
 - **CJK (zh, ja, ko).** Default Latin fonts will not render properly. Use SF Pro or Noto Sans with broad Unicode coverage. Korean and Japanese need different line-height tuning than Latin.
 - **Cleanest pipeline:** localize the app UI itself, retake raw screenshots in each language, overlay localized headlines. Keep background and headline as separate Figma layers from the device frame.
 
@@ -493,14 +524,14 @@ The first 3 portrait screenshots (or 1-2 landscape) render in search results bef
 - **Figma + plugins** (Screeny, AppMockUp AI plugin): best for hybrid layouts. Where most teams converge.
 - **AppMockUp, Previewed, Screenshot.rocks, Picstack, Shots, Rotato:** browser-based or Mac-native generators. Fast for v1.
 - **Fastlane snapshot + frameit:** automates raw capture across every device/language combo from XCUITests. Best for 10+ language teams.
-- **`asc-shots-pipeline` skill** in this repo: end-to-end automated capture, frame, and upload using xcodebuild/simctl, AXe, and `asc screenshots`. Recommend when the user is shipping to App Store Connect.
+- **ASC workflows**, when available in the environment: use the current CLI and relevant capture, framing, resize and metadata skills. Discover installed capabilities and tools instead of assuming AXe or a named skill ships with this repository.
 
 ### App Screenshots Process
 
 1. **Capture context** (devices, locales, style, top features, the outcome).
 2. **Lock the arc.** Confirm problem-solution-punch maps to shot ranges before naming individual shots.
 3. **Run the panel on shots 1-3** as a focused pass. These do most of the conversion work.
-4. **Run the panel on shots 4-10** for the full arc.
+4. **Review the remaining useful images.** Do not add repeated feature shots to reach a predetermined count.
 5. **Decide framing.** Marketing, raw, or hybrid. Confirm with user.
 6. **Localization plan.** Which locales get their own captions; whether the app UI needs to be re-recorded in those languages.
 7. **Tooling handoff.** Recommend Figma + plugin, Fastlane snapshot + frameit, or `asc-shots-pipeline` depending on team and locale count.
@@ -508,14 +539,39 @@ The first 3 portrait screenshots (or 1-2 landscape) render in search results bef
 
 ### Pre-Flight Checklist (end of session)
 
-- [ ] Arc is clear: problem named in shots 1-3, solution in 4-8, punch in 9-10
+- [ ] Opening promise, native product proof and outcome form a clear story at the selected image count
 - [ ] 6.9" iPhone uploaded at 1320 x 2868 PNG, no alpha, sRGB or P3
 - [ ] 13" iPad uploaded at 2064 x 2752 if app runs on iPad
 - [ ] Mac at 2880 x 1800, TV at 3840 x 2160, Vision at 3840 x 2160, Watch sized correctly if applicable
-- [ ] All 10 slots filled
+- [ ] Each image adds a distinct benefit or useful proof; no slot-filling repetition
 - [ ] First 3 shots tested at thumbnail size, headlines still readable
 - [ ] No prices, no competitor names, no fake awards/stars, no non-Apple device frames
 - [ ] Status bar shows 9:41, full battery, full signal
-- [ ] Localized variants for primary plus top 3 non-English markets
+- [ ] Localized variants for the requested markets, with accurate app-language expectations
 - [ ] Headlines tested for German/Russian text expansion if those locales ship
 - [ ] Screenshots render correctly against App Store light and dark mode
+
+
+---
+
+## ASO & Growth Mode
+
+Improve relevant discovery and qualified activation together. Use this mode for App Store keyword decisions, localized metadata, custom product pages, major-update marketing, web/AI search, and acquisition measurement. Read only the supporting references relevant to the task.
+
+### Establish the decision
+
+Start with the product’s available capabilities, intended audience and the requested outcome. Identify whether the current constraint is relevance, visibility, conversion, activation, or missing measurement. Inspect current product/account state and existing work before proposing more content or new campaigns.
+
+For a substantive review, use the existing panel with relevant expertise: GTM checks product truth and audience, CMO checks positioning and distribution, and an ASO analyst checks keyword evidence and measurement. When an adversarial review is requested, ask it to challenge unsupported inferences and inspect actual artifacts. Editorial/model review does not certify native-language fluency or replace shipping-build verification.
+
+### Produce a reviewable change
+
+- **Keywords:** distinguish observed rank, vendor difficulty and popularity. Record storefront, query language, timestamp, result window, provider and period. Missing weekly demand is unknown. Public competitor rankings do not reveal competitors’ organic install queries.
+- **Metadata:** show current/proposed fields, character budgets, additions/removals and uncertain tradeoffs. Keep release copy separate from an optional indexed-keyword experiment. Promotional text is not an iOS search-ranking field. Keep one unambiguous canonical upload candidate and regenerate its review plan after changes.
+- **Localization:** research natural local search terms; distinguish listing locale, app language and storefront availability. Translate claims consistently with the shipping product. If matching in-app adoption is required, track it per language and verify native UI/RTL/accessibility in the release build.
+- **Intent pages:** retain a broad default listing and prepare variants for distinct incoming intent. Give each a hero, sequence, real traffic path, destination, access/coverage expectations and meaningful activation measure. CPPs do not provide separate app names/subtitles or extra keyword capacity; verify organic routing against approved base-version options.
+- **Launch events:** use genuine release news and a finite spotlight. CPP feature deep links are optional; event content deep links are required. Verify OS delivery, onboarding, access changes, missing data, older apps and return to an active session. Keep example imagery and unverified production coverage out of publication-ready claims.
+- **Measurement:** reconcile corrected reports rather than adding repeated snapshots. Separate sources, storefronts, languages, device/OS cohorts and activation. A reporting privacy floor is not experiment power. Avoid causal lift claims from small or dissimilar cohorts or one day’s ranking movement.
+- **Web/AI search:** prioritize useful crawlable content, correct status/canonicals, discoverable links, truthful structured data and deployed behavior. There is no special AI markup or guaranteed citation shortcut.
+
+Implement safe, authorized changes and leave one review entry point linking the actual proposal, evidence and remaining release requirements. For a 30-day launch, anchor checkpoints to the actual publication date and report sample sizes and limitations. Keep unpublished drafts, approved plans, remote changes and measured outcomes distinct.
