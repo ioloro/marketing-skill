@@ -1,67 +1,63 @@
 # marketing-copy
 
-A Claude Code skill for marketing copywriting. Two modes: review existing copy section by section, or generate a complete press kit from scratch.
+A marketing skill for copy, launch creative, search discovery and acquisition measurement.
 
-## What it does
+## Modes
 
-### Copy Review
+| Mode | Use it for |
+| --- | --- |
+| Copy Review | Review existing copy section by section with GTM, CMO and Copywriter perspectives. |
+| PR Kit | Build a press kit with verified facts, positioning and press-ready materials. |
+| App Preview | Plan a silent-first App Store video, its story, captions and production requirements. |
+| App Screenshots | Plan a focused screenshot story, native captures, layout and localized variants. |
+| ASO & Growth | Research keywords, localized metadata, custom product pages, release events, web/AI search and acquisition measurement. |
 
-A three-agent panel (GTM, CMO, Copywriter) reviews your existing marketing copy and proposes improvements one section at a time. Claude never edits without showing you the proposal first.
-
-The panel catches things models typically miss:
-- Claims that don't match what's actually in the product
-- CTAs pointing to features that aren't launched yet
-- Stats that aren't confirmed
-- Copy that tells readers how to feel instead of what they get
-- Weak closers, em dash overuse, qualifier creep
-
-### PR Kit
-
-Generates a complete press kit from scratch, one component at a time. A different three-agent panel (GTM, CMO, PR Director) proposes each component, you approve or edit, then it's finalized before moving to the next.
-
-The kit covers: company boilerplate, product description, fact sheet, key features, founder bios, visual assets checklist, sample press release, press FAQ, and media contact block.
+The skill reuses product facts and authorization already supplied. Its default proposal-and-review process remains available; explicit instructions to implement or review a batch take precedence over repeated confirmation.
 
 ## Examples
 
-**Copy Review:**
-- "Let's review the marketing copy for my app's website"
-- "Go through my App Store description and tighten it up"
-- "Review the pricing page — I think the tiers aren't reading clearly"
-- "The hero section feels weak, let's start there"
-
-**PR Kit:**
-- "Help me build a press kit for my app launch"
-- "I need a PR kit for our funding announcement"
-- "Let's put together media materials before we go public"
+- “Review the pricing page. The tiers aren't reading clearly.”
+- “Build a press kit for our major update.”
+- “Plan our App Store preview and the first screenshots.”
+- “Research keyword opportunities for each listing language, including rank, demand and estimated difficulty.”
+- “Plan custom product pages for distinct search intents and tell me how we'll measure them.”
+- “Prepare a major-update event and check whether the app destination is ready.”
+- “Improve our web and AI search discovery without claiming a ranking lift we haven't measured.”
 
 ## Install
 
-```bash
-mkdir -p ~/.claude/skills/marketing-copy
-curl -o ~/.claude/skills/marketing-copy/skill.md \
-  https://raw.githubusercontent.com/ioloro/marketing-skill/main/skill.md
-```
+The entry point is `skill.md`. Install the `references` directory with it; ASO and launch guidance is loaded from those files when relevant.
 
-Or clone and symlink if you want to stay in sync with updates:
+Clone and link both the entry point and references for a fresh installation:
 
 ```bash
 git clone https://github.com/ioloro/marketing-skill.git ~/marketing-skill
 mkdir -p ~/.claude/skills/marketing-copy
 ln -s ~/marketing-skill/skill.md ~/.claude/skills/marketing-copy/skill.md
+ln -s ~/marketing-skill/references ~/.claude/skills/marketing-copy/references
 ```
 
-Once installed, the skill activates automatically when you ask Claude to review copy or build a press kit. To invoke it explicitly: `/marketing-copy`.
+Or download the complete bundle:
 
-## How it works
+```bash
+marketing_skill_dir="$HOME/.claude/skills/marketing-copy"
+mkdir -p "$marketing_skill_dir/references"
+curl --fail --location \
+  https://raw.githubusercontent.com/ioloro/marketing-skill/main/skill.md \
+  --output "$marketing_skill_dir/skill.md"
+for marketing_reference in aso-and-keywords.md launch-and-creative.md measurement-and-search.md; do
+  curl --fail --location \
+    "https://raw.githubusercontent.com/ioloro/marketing-skill/main/references/$marketing_reference" \
+    --output "$marketing_skill_dir/references/$marketing_reference"
+done
+```
 
-Both modes start by gathering configuration — brand rules (words to always/never use), product facts (what's actually available), and voice. This context is what separates a useful review from generic feedback.
+Preserve any local customizations before updating an existing installation. Once installed, invoke `/marketing-copy` or describe the marketing task.
 
-From there:
+## Evidence and review
 
-**Copy Review** goes section by section. You tell Claude which sections exist, in order. For each one, the panel discusses it, proposes a rewrite, and waits for your approval before moving on.
+The ASO guidance distinguishes observed rank, estimated difficulty, demand and conversion. It treats unavailable keyword evidence as unknown, keeps competitor data limits explicit, and separates a published change from measured lift.
 
-**PR Kit** goes component by component in a fixed order, starting with company boilerplate (since it gets reused verbatim in the press release). Each component is proposed, refined, and signed off before the next begins.
+Screenshots use the number of images that adds value. Intent pages need an audience and traffic path. Localized claims must match the product. Event destinations need real launch, access and return-path verification. Reporting thresholds do not establish experiment winners.
 
-## Why section by section
-
-Marketing copy fails in specific, predictable ways. A claim that's slightly wrong, a CTA that creates a false expectation, a feature positioned at the wrong tier — these are hard to catch when reviewing a whole page at once. Working one section at a time keeps the panel focused and keeps you in control of what changes.
+The references link primary Apple and Google documentation. Platform rules and CLI capabilities change, so verify current requirements when doing production work. Company-specific preferences, credentials and unreleased campaign details belong in the product workspace.
