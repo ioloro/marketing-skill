@@ -8,6 +8,8 @@ For Apple's standard analytics, use the latest complete processing partition for
 
 Do not sum unique counts across overlapping slices. Do not infer a user-level conversion cohort by dividing unrelated aggregate event counts. App Store Search reporting can include Ads; do not label it organic-only without a valid separation. A storefront is not a language, and aggregate download reports do not supply competitor organic queries or an invented per-language acquisition dimension.
 
+The detailed App Store Discovery and Engagement report can attribute impressions to a source such as `App Store search`, plus report dimensions such as territory, device and OS version. It does not reveal the search phrase that produced an impression. Do not turn these rows into keyword-level impressions, keyword CTR, or an organic-rank signal. Pair them with separate Apple Ads search-term popularity (aggregate demand, not this app's impressions), supported rank observations, and actual page-view/download reports; keep each source's scope and date window explicit.
+
 ## Make experiments proportionate to traffic
 
 State the hypothesis, change, comparable audience, acquisition and activation outcomes, baseline, actual publication date, review checkpoints and decision rule. Move checkpoints when release timing moves. Useful checkpoints can be 7/14/30 days after launch, but sample size and traffic quality determine what can be concluded.
